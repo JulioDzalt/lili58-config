@@ -4,6 +4,7 @@ enum layer_number {
   _QWERTY = 0,
   _LAYER1,
   _LAYER2,
+  _LAYER3,
 };
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
@@ -71,11 +72,32 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   _______, _______, _______, _______, _______, _______,                   _______, _______, _______, KC_UP  , _______, _______,
   _______, KC_LPAD, KC_MCTL, _______, _______, _______, KC_VOLD, KC_VOLU, KC_MUTE, _______, KC_LEFT, KC_DOWN, KC_RGHT, _______,
                              KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS
+),
+ /* _LAYER3
+ * ,-----------------------------------------.                    ,-----------------------------------------.
+ * |  `   |  F11 |  F12 |      |      |      |                    |      |      |      |      |      |      |
+ * |------+------+------+------+------+------|                    |------+------+------+------+------+------|
+ * |      |      |      |      |      |      |                    |      |      |      |      |KCPSCR|      |
+ * |------+------+------+------+------+------|                    |------+------+------+------+------+------|
+ * |      |      |      |      |      |      |-------.    ,-------|      |      |      |  UP  |      |      |
+ * |------+------+------+------+------+------|KC_VOLD|    |KC_VOLU|------+------+------+------+------+------|
+ * |      |KC_LPAD|KC_MCTL|    |      |      |-------|    |-------|KC_MUTE|     | LEFT | DOWN | RIGHT|      |
+ * `-----------------------------------------/       /     \      \-----------------------------------------'
+ *                   | LCTL | LGUI | ALT  | /Space  /       \Enter \  |  L1  |  L2  | BSLS |
+ *                   |      |      |      |/       /         \      \ |      |      |      |
+ *                   `----------------------------'           '------''--------------------'
+ */
+[_LAYER3] = LAYOUT(
+  KC_GRV , KC_F11 , KC_F12 , _______, _______, _______,                   _______, _______, _______, _______, _______, _______,
+  _______, _______, _______, _______, _______, _______,                   _______, _______, _______, _______, KC_PSCR, _______,
+  _______, _______, _______, _______, _______, _______,                   _______, _______, _______, KC_UP  , _______, _______,
+  _______, KC_LPAD, KC_MCTL, _______, _______, _______, KC_VOLD, KC_VOLU, KC_MUTE, _______, KC_LEFT, KC_DOWN, KC_RGHT, _______,
+                             KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS
 )
 };
 
 layer_state_t layer_state_set_user(layer_state_t state) {
-  return update_tri_layer_state(state, _LAYER1, _LAYER2, _LAYER2);
+  return update_tri_layer_state(state, _LAYER1, _LAYER2, _LAYER3);
 }
 
 //SSD1306 OLED update loop, make sure to enable OLED_ENABLE=yes in rules.mk
